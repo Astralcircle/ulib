@@ -1336,9 +1336,9 @@ local function routedCommandCallback( ply, commandName, argv )
 	local curtime = CurTime()
 	if not ply.ulib_threat_level or ply.ulib_threat_time <= curtime then
 		ply.ulib_threat_level = 1
-		ply.ulib_threat_time = curtime + 3
+		ply.ulib_threat_time = curtime + 1
 		ply.ulib_threat_warned = nil
-	elseif ply.ulib_threat_level >= 100 then
+	elseif ply.ulib_threat_level >= 10 then
 		if not ply.ulib_threat_warned then
 			ULib.tsay( ply, "You are running too many commands too quickly, please wait before executing more" )
 			ply.ulib_threat_warned = true
